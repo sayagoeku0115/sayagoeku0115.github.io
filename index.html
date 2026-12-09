@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saya Goeku | 護得久冴弥</title>
+<meta name="description" content="Saya Goeku — dancer / choreographer working between dance and technology.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zen-kaku-gothic-new@5/400.css">
+<style>
+  :root{
+    --ink:#f2f2f2;
+    --sub:#7d7d7d;
+    --line:#262626;
+    --bg:#0a0a0a;
+    --accent:#f2f2f2;
+  }
+  ::selection{background:#f2f2f2;color:#0a0a0a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Jost","Zen Kaku Gothic New",sans-serif;
+    font-weight:400;font-size:15px;line-height:1.9;
+    letter-spacing:.04em;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 6vw}
+
+  /* ---------- header ---------- */
+  header{padding:64px 0 0;display:grid;grid-template-columns:1fr auto;align-items:start}
+  .name{font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:.06em;line-height:1.1}
+  .name small{display:block;font-family:"Zen Kaku Gothic New";font-size:13px;letter-spacing:.3em;color:var(--sub);margin-top:10px}
+  .lang{font-size:13px;letter-spacing:.12em}
+  .lang button{background:none;border:0;font:inherit;color:var(--sub);cursor:pointer;padding:2px 4px}
+  .lang button.on{color:var(--ink)}
+  nav{margin-top:44px;display:flex;gap:28px;font-size:15px}
+  nav a{position:relative;padding-bottom:2px}
+  nav a.on::after,nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink)}
+  .intro{margin-top:40px;max-width:640px;font-family:"Zen Kaku Gothic New";font-size:14px;color:#bdbdbd;line-height:2.1}
+
+  main{padding:72px 0 120px;min-height:60vh}
+
+  /* ---------- works list ---------- */
+  .list{border-top:1px solid var(--line)}
+  .row{
+    display:grid;grid-template-columns:150px 1fr 260px 130px 60px;
+    gap:28px;align-items:center;
+    padding:18px 0;border-bottom:1px solid var(--line);
+    transition:padding .3s ease;
+  }
+  .row:hover{padding-left:10px}
+  .row:hover .thumb{filter:none}
+  .row:hover .title{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+  .thumb{aspect-ratio:4/3;background:#1b1b1b;overflow:hidden;filter:grayscale(1);transition:filter .3s}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .title{font-family:"Zen Kaku Gothic New";font-size:16px}
+  .ctx,.cat{font-size:13px;color:var(--sub);font-family:"Zen Kaku Gothic New"}
+  .year{font-size:14px;text-align:right}
+
+  /* ---------- work detail ---------- */
+  .back{font-size:13px;color:var(--sub)}
+  .back:hover{color:var(--ink)}
+  .w-head{margin:40px 0 32px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+  .w-title{font-family:"Zen Kaku Gothic New";font-weight:400;font-size:clamp(24px,3vw,32px);letter-spacing:.08em}
+  .w-sub{font-family:"Zen Kaku Gothic New";font-size:14px;color:#bdbdbd;letter-spacing:.08em;margin-top:10px}
+  .w-meta{font-size:13px;color:var(--sub);text-align:right;font-family:"Zen Kaku Gothic New"}
+  .media{aspect-ratio:16/9;background:#141414;color:#555;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.2em}
+  .media iframe{width:100%;height:100%;border:0}
+  .media img{width:100%;height:100%;object-fit:contain;background:#0a0a0a}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#141414}
+  .statement{max-width:760px;margin-top:56px;font-family:"Zen Kaku Gothic New";font-size:15px;line-height:2.2}
+  .statement p+p{margin-top:1.4em}
+  .statement p:first-child{font-size:18px;letter-spacing:.06em}
+  .bio{font-family:"Zen Kaku Gothic New";font-size:14px;line-height:2.1;margin:20px 0 40px;max-width:640px}
+  .bio-name{font-size:16px;letter-spacing:.2em;margin-bottom:10px}
+  .profile-photos{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+  .profile-photo{width:220px;max-width:calc(50% - 6px);height:auto;display:block;filter:grayscale(1)}
+  .w-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;margin-top:56px}
+  .w-body h3{font-size:12px;font-weight:400;letter-spacing:.2em;color:var(--sub);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .w-body p{font-family:"Zen Kaku Gothic New";font-size:14px;line-height:2.1}
+  .credit{margin-top:48px;font-size:13px;color:#bdbdbd;font-family:"Zen Kaku Gothic New"}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .tags span{border:1px solid var(--line);padding:2px 10px;font-size:12px}
+  .pager{display:flex;justify-content:space-between;margin-top:96px;font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+  .pager a:hover{text-decoration:underline;text-underline-offset:5px}
+
+  /* ---------- about / contact ---------- */
+  .cv{display:grid;grid-template-columns:200px 1fr;gap:20px 48px;max-width:860px}
+  .cv h3{font-size:12px;font-weight:400;letter-spacing:.2em;color:var(--sub);padding-top:4px}
+  .cv ul{list-style:none;font-family:"Zen Kaku Gothic New";font-size:14px}
+  .cv li{padding:6px 0;border-bottom:1px solid var(--line)}
+  .contact p{font-size:16px;margin-bottom:10px}
+  .contact a{border-bottom:1px solid var(--ink)}
+
+  footer{padding:32px 0 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+  footer a:hover{color:var(--ink)}
+
+  .fade{animation:fade .5s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  @media (max-width:820px){
+    .row{grid-template-columns:110px 1fr;gap:6px 18px;align-items:start}
+    .row .thumb{grid-row:span 3}
+    .ctx{grid-column:2}
+    .cat,.year{display:inline}
+    .row .meta-sp{grid-column:2;font-size:13px;color:var(--sub)}
+    .row .cat,.row .year{display:none}
+    .w-body{grid-template-columns:1fr;gap:32px}
+    .w-head{grid-template-columns:1fr}
+    .w-meta{text-align:left}
+    .cv{grid-template-columns:1fr;gap:8px}
+    .cv h3{margin-top:24px}
+  }
+  @media (min-width:821px){ .meta-sp{display:none} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div>
+      <a href="#/" class="name">SAYA GOEKU<small>護得久 冴弥</small></a>
+    </div>
+    <div class="lang">
+      <button data-l="ja">JP</button><button data-l="en">EN</button>
+    </div>
+  </header>
+  <nav id="nav"></nav>
+  <p class="intro" id="intro"></p>
+  <main id="app"></main>
+  <footer>
+    <span>© 2026 SAYA GOEKU</span>
+    <span><a href="#top" onclick="scrollTo(0,0);return false">Top</a></span>
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   ここから下の「データ」を書き換えるだけで中身を更新できます
+   ・image: 画像ファイルのパス（例 "img/spiral.jpg"）。空なら黒い枠
+   ・youtube: YouTubeの動画ID（URLの v= の後ろ）。空なら黒い枠
+   ・【要記入】の部分は冴弥さんの言葉で書き換えてください
+   ========================================================= */
+
+const SITE = {
+  intro: {
+    ja: "沖縄出身のダンサー・振付家。約18年のバレエと約8年のコンテンポラリーダンスを背景に、AI時代における人間の身体性をテーマに、ダンスとテクノロジーを横断する作品を制作している。",
+    en: "Dancer and choreographer from Okinawa. Drawing on 18 years of ballet and 8 years of contemporary dance, I make work between dance and technology, asking what the human body means in the age of AI."
+  },
+  email: "sayagoeku@keio.jp",
+  instagram: "https://www.instagram.com/sayagoeku/",
+  bio: {
+    name: { ja: "護得久 冴弥", en: "Saya Goeku" },
+    ja: "2006年沖縄県生まれ。慶應義塾大学環境情報学部在学。2歳からクラシックバレエを学び、カナダ・Royal Winnipeg Ballet Schoolに留学。コンテンポラリーダンスを軸に、テクノロジーと身体の関係を探るパフォーマンスやインタラクティブな作品を制作する。2026年、Cloud Gate Dance Theater（台北）およびWayne McGregor（ロンドン）のサマーインテンシブに、世界20名の一人として選出。Japan Ballet Competition Pre部門第1位。琉球空手上地流二段。",
+    en: "Born in 2006 in Okinawa, Japan. Currently studying at the Faculty of Environment and Information Studies, Keio University. Began classical ballet at the age of two and trained at the Royal Winnipeg Ballet School in Canada. Centred on contemporary dance, she creates performances and interactive works that explore the relationship between technology and the body. In 2026, she was selected as one of 20 dancers worldwide for the summer intensives of Cloud Gate Dance Theater (Taipei) and Wayne McGregor (London). 1st Prize, Japan Ballet Competition (Pre Division). 2nd dan, Uechi-ryu Karate."
+  },
+};
+
+const WORKS = [
+  {
+    slug: "spiral",
+    title: { ja: "Spiral", en: "Spiral" },
+    context: { ja: "x music 秋学期最終発表（慶應SFC）", en: "x music final showing, Keio SFC" },
+    category: "Performance",
+    year: "2026",
+    duration: "約5分 / 5 min",
+    image: "img/spiral.jpg", youtube: "",
+    gallery: ["img/spiral-1.jpg", "img/spiral-2.jpg", "img/spiral-3.jpg", "img/spiral-4.jpg", "img/spiral-5.jpg"],
+    statement: {
+      ja: ["人はなぜ、答えのない問いに対しても考え続けてしまうのか。",
+           "本作は、一定の規則に従って幾何学模様を描くスピログラフを、人間の思考構造の比喩として用いたパフォーマンス作品である。見えない思考回路や軌跡をヴィジュアルを通して表現した。",
+           "一つの違和感から生まれた思考は、言語や社会規範といった外部の構造に規定されながら展開していく。答えを求めて思考を巡らせても、同じ場所を何度も通過し、終わりのない反復を繰り返す。しかし、内側から見れば混乱や迷走であるその運動も、外側から見れば秩序だった美しい幾何学模様として立ち現れる。本作では、スピログラフの軌道を描くペンに身体を重ね、コンテンポラリーダンスと音に連動する映像を通して、人間の内面的な思考の運動を可視化した。",
+           "描きたかったのは、答えに辿り着く思考ではなく、答えがないと分かっていても考え続けてしまう人間の在り方そのものである。"],
+      en: ["Why do we keep thinking about questions that have no answer?",
+           "This performance uses the spirograph, which draws geometric patterns by fixed rules, as a metaphor for the structure of human thought. Seen from inside, the motion is confusion; seen from outside, it becomes a beautiful, ordered pattern. Overlaying my body on the pen that draws the spirograph's orbit, I visualised the movement of inner thought through contemporary dance and visuals linked to sound.",
+           "What I wanted to show is not thought that reaches an answer, but the way we keep thinking even when we know there is none."]
+    },
+    what: { ja: "【要記入】", en: "[TBD]" },
+    tech: { ja: "構想 → 音 → 映像の順に制作。Ableton Liveで楽曲を構成し、TouchDesignerで音と映像を連動させた。", en: "Concept → sound → visuals. Music composed in Ableton Live; visuals linked to sound in TouchDesigner." },
+    why: { ja: "【要記入】", en: "[TBD]" },
+    role: { ja: "ダンス・振付・演出・映像（技術）・音楽", en: "Dance, choreography, direction, visuals (technical), music" },
+    tags: ["TouchDesigner", "Ableton Live", "Performance"]
+  },
+  {
+    slug: "resonant-body",
+    title: { ja: "Dancing Composer", en: "Dancing Composer" },
+    context: { ja: "Computer Music 2 最終課題（慶應SFC）", en: "Computer Music 2 final project, Keio SFC" },
+    category: "Research",
+    year: "2025",
+    duration: "",
+    image: "img/resonant-body.jpg", youtube: "",
+    gallery: ["img/resonant-body-1.jpg", "img/resonant-body-2.jpg", "img/resonant-body-3.jpg", "img/resonant-body-4.jpg"],
+    statement: {
+      ja: ["本作は、既存のダンスのあり方を問い直す実験である。",
+           "普段、ダンスは音に合わせて身体を動かす。しかしそれは、音に対する振付にとどまってしまう。そこで本作では、この関係性の逆転を試みた。身体の動きに対して音楽が生成されることで、ダンサーは音に従う存在から、音を生み出す主体へと変わる。踊ることが、そのまま作曲になる。",
+           "踊る身体の動きから、その場で音が生まれるシステム。Sonyの小型モーションキャプチャ「mocopi」のセンサーを頭・両手首・腰・両足首の6か所に付けて踊ると、全身27か所の骨の動きが変換され、リアルタイムに音へと変わる。ダンサーである私自身がセンサーを付けて踊りながら、動きと音の関係を探った。"],
+      en: ["This work is an experiment that questions the way dance usually works.",
+           "Dance normally moves to sound, which makes it choreography for the music. Here I tried to reverse that relationship: music is generated from the body's movement, so the dancer changes from someone who follows sound into someone who creates it. Dancing becomes composing.",
+           "Wearing six Sony mocopi sensors (head, wrists, hips, ankles), the movement of 27 bones is sent to a computer and turned into sound in real time. I wore the sensors myself and explored the relationship between movement and sound while dancing."]
+    },
+    what: { ja: "【要記入】", en: "[TBD]" },
+    tech: { ja: "mocopi（全身27ボーンの回転・位置データ）→ TouchDesigner（受信・解析・骨格のリアルタイム描画）→ UDP通信 → Max for Live（音の生成）", en: "mocopi (27-bone rotation/position data) → TouchDesigner (receiving, analysis, skeleton rendering) → UDP → Max for Live (sound)" },
+    why: { ja: "【要記入】", en: "[TBD]" },
+    role: { ja: "システム設計・プログラミング・ダンス（個人制作）", en: "System design, programming, dance (solo work)" },
+    tags: ["mocopi", "TouchDesigner", "Max for Live", "UDP"]
+  },
+  {
+    slug: "aitoka",
+    title: { ja: "あいとか、あいとか", en: "Ai-toka, Ai-toka" },
+    context: { ja: "メディアアート実践 最終課題（慶應SFC）", en: "Media Art Practice final project, Keio SFC" },
+    category: "Dance Film",
+    year: "2025",
+    duration: "約2分 / 2 min",
+    image: "img/aitoka.jpg", youtube: "",
+    gallery: ["img/aitoka-1.jpg", "img/aitoka-2.jpg", "img/aitoka-3.jpg"],
+    statement: {
+      ja: ["AIにとって、愛とは何を意味するのか。AIは本当に、誰かを愛することができるのか。",
+           "「アセット -assets-」をコンセプトに制作した作品。本作品は、愛という視点を通して人工知能と人間の違いを問い直す。タイトルの「あい」は、「AI（人工知能）」と、愛を意味する日本語の「愛」という二重の意味を持つ。",
+           "本作では、無機的なものと有機的なものの対話を、さまざまな対比によって構築した。白と黒のイメージ、機械的で質感を重視したサウンドと、温かみのある旋律的な音。こうした相反する要素は、プログラムされた知性と人間の感情との間に生じる緊張関係を映し出している。",
+           "この作品は明確な答えを提示するのではなく、観客に問いかける。愛はどこに存在するのか——AIにとってコードの中なのか、人間にとって身体の中なのか、それとも、そのあいだにあるのか。"],
+      en: ["What does love mean to an AI? Can an AI truly love someone?",
+           "Made around the concept of 'assets', this piece questions the difference between artificial intelligence and humans through the lens of love. The title 'ai' means both AI and 'love' in Japanese.",
+           "Black and white images, mechanical textured sound and warm melodies set up a dialogue between the inorganic and the organic, reflecting the tension between programmed intelligence and human emotion.",
+           "Rather than giving an answer, the piece asks: where does love exist — in code, in the body, or somewhere in between?"]
+    },
+    what: { ja: "【要記入】", en: "[TBD]" },
+    tech: { ja: "ChatGPT", en: "ChatGPT" },
+    why: { ja: "【要記入】", en: "[TBD]" },
+    role: { ja: "ダンス・振付・演出", en: "Dance, choreography, direction" },
+    tags: ["Dance Film", "ChatGPT"]
+  },
+  {
+    slug: "ryukyu-research",
+    title: { ja: "伝統的身体知から新たな身体表現へ", en: "From Traditional Body Knowledge to New Movement" },
+    subtitle: { ja: "― 沖縄の伝統芸能とテクノロジーによる身体性の再解釈 ―", en: "— Reinterpreting the body through Okinawan traditional performing arts and technology —" },
+    context: { ja: "脇田研究会（慶應SFC）", en: "Wakita Lab, Keio SFC" },
+    category: "Research",
+    year: "2026",
+    duration: "進行中 / in progress",
+    image: "img/research.jpg", youtube: "",
+    gallery: [],
+    what: {
+      ja: "自身のルーツである沖縄の祭祀・伝統芸能（琉球舞踊・組踊、カチャーシーやエイサー、沖縄空手の型）の身体の動きを、姿勢推定やモーションキャプチャでデータにし、AIで動きの傾向や原理を読み解く研究。読み解いたものを自分の身体に戻し、新しいコンテンポラリーダンスをつくることを目指している。",
+      en: "Research that turns the movement of Okinawan rituals and traditional dance into data, reads its principles with AI, and returns them to my own body to create new contemporary dance."
+    },
+    tech: { ja: "姿勢推定、モーションキャプチャ、AIによる動作分析（計測・記録 → 分析・解釈 → 再構築）", en: "Pose estimation, motion capture, AI movement analysis (record → analyse → rebuild)" },
+    why: { ja: "「踊るとは何か」という問いに立ち返るため、生活や祈りと踊りが地続きにある沖縄に着目した。目指すのは伝統芸能の単なるデジタル保存ではなく、AIを通して伝統の身体知を読み解き、人間の身体で新たに踊ることである。", en: "Not digital preservation, but reading traditional body knowledge through AI and dancing it anew with a human body." },
+    role: { ja: "", en: "" },
+    tags: []
+  },
+  {
+    slug: "lines-of-the-body",
+    title: { ja: "身体の「線」研究", en: "Lines of the Body" },
+    context: { ja: "脇田研究会（慶應SFC）", en: "Wakita Lab, Keio SFC" },
+    category: "Research",
+    year: "2024",
+    duration: "",
+    image: "img/lines.jpg", youtube: "",
+    gallery: ["img/lines-1.jpg", "img/lines-2.jpg"],
+    what: {
+      ja: "約1200枚の静止画に、関節・骨・身体の軸を手作業で1万回以上書き込み、踊る身体が描く「線」を分析した研究。自作のコンテンポラリー作品『モラトリアム』、バレエや社交ダンス、日本舞踊や琉球舞踊、そして自分が経験してきたモダン・チア・カチャーシー・空手を比べた。",
+      en: "I hand-marked joints, bones and body axes more than 10,000 times across about 1,200 images to analyse the lines a dancing body draws."
+    },
+    tech: { ja: "静止画に骨格の線を手作業で書き込み、比較・分析", en: "Hand-drawing skeletal lines on still images; comparison and analysis" },
+    why: { ja: "観客が作品を受け取るとき、記憶に残るのは踊り手の身体が描く「線」の印象ではないか、と気づいたことが出発点である。その線を目に見える形にして、西洋と東洋、そして自分自身の身体を比べた。", en: "It started from noticing that what audiences remember is the impression of the lines a dancer's body draws." },
+    role: { ja: "研究・分析", en: "Research, analysis" },
+    tags: ["Research"]
+  },
+  {
+    slug: "mediapipe-study",
+    title: { ja: "身体運動解析", en: "Movement Analysis" },
+    context: { ja: "身体運動解析（慶應SFC）", en: "Movement Analysis course, Keio SFC" },
+    category: "Study",
+    year: "2026",
+    duration: "",
+    image: "img/mediapipe.jpg", youtube: "",
+    gallery: [],
+    statement: {
+      ja: ["AIの目には、踊る身体はどう見えているのか。",
+           "バレエとコンテンポラリーダンスの動きを撮影し、AIの姿勢推定（MediaPipe Pose）で骨格を推定した。カメラ映像の中の身体は、33個の関節の点と、それをつなぐ線として読み取られる。",
+           "人間の目が捉える身体と、AIが読み取る身体のあいだには、どのような違いがあるのか。本実験は、沖縄の伝統芸能の身体動作をデータ化する研究への、最初の一歩でもある。"],
+      en: ["How does a dancing body look through the eyes of AI?",
+           "I filmed ballet and contemporary dance movement and estimated the skeleton with MediaPipe Pose. In the video, the body is read as 33 joint points and the lines connecting them.",
+           "What is the difference between the body the human eye sees and the body AI reads? This experiment is also a first step toward my research on turning the movement of Okinawan traditional performing arts into data."]
+    },
+    what: { ja: "【要記入】", en: "[TBD]" },
+    tech: { ja: "MediaPipe Pose", en: "MediaPipe Pose" },
+    why: { ja: "【要記入】", en: "[TBD]" },
+    role: { ja: "撮影・ダンス・解析", en: "Filming, dance, analysis" },
+    tags: ["MediaPipe"]
+  },
+  {
+    slug: "processing-av",
+    title: { ja: "Processing Audio Visual", en: "Processing Audio Visual" },
+    context: { ja: "デザインとプログラミング 2025春学期（慶應SFC）", en: "Design and Programming, Spring 2025, Keio SFC" },
+    category: "Study",
+    year: "2025",
+    duration: "",
+    image: "img/processing-av.jpg", youtube: "",
+    gallery: [],
+    what: {
+      ja: "Audio Visualの表現を、Processingのみを用いて表現した。音の［音量・リズム・周波数］に応じて、図形の大きさや位置、色が変化するようにプログラムし、音と映像が同時に立ち上がる画面を設計した。外部の映像ソフトを使わず、コードだけで音と映像の関係を組み立てることで、動きのルールを一つひとつ自分で決めていく過程に向き合った。",
+      en: "An audio-visual piece where shapes change size, position and colour with the volume, rhythm and frequency of sound, built entirely in Processing code."
+    },
+    tech: { ja: "Processing", en: "Processing" },
+    why: { ja: "【要記入】", en: "[TBD]" },
+    role: { ja: "プログラミング・デザイン", en: "Programming, design" },
+    tags: ["Processing", "Creative Coding"]
+  }
+];
+
+
+const CV = [
+  { h: { ja: "所属", en: "Education" }, items: {
+      ja: ["慶應義塾大学 環境情報学部（SFC）在学", "脇田研究会 所属", "x music lab（藤井進也研究会）所属", "Royal Winnipeg Ballet School（カナダ）1年間留学"],
+      en: ["Keio University, Faculty of Environment and Information Studies (SFC)", "Wakita Lab", "x music lab (Shinya Fujii Lab)", "Royal Winnipeg Ballet School, Canada (1 year)"] } },
+  { h: { ja: "ダンス", en: "Dance" }, items: {
+      ja: ["バレエ 約18年／コンテンポラリーダンス 約8年", "Cecchetti Ballet Intermediate（カナダ、2023）", "Japan Ballet Competition Pre部門 第1位（2021）", "Canada MOVE Dance Competition Platinum Award ほか カナダの国際コンクールで受賞（2023）", "宮沢和史 ライブ バックダンサー出演（2024）"],
+      en: ["Ballet (18 yrs) / Contemporary (8 yrs)", "Cecchetti Ballet Intermediate, Canada (2023)", "Japan Ballet Competition, Pre Division 1st Prize (2021)", "Canada MOVE Dance Competition Platinum Award and other awards in Canada (2023)", "Backup dancer for Kazufumi Miyazawa (2024)"] } },
+  { h: { ja: "2026 Summer Intensive", en: "2026 Summer Intensive" }, items: {
+      ja: ["Cloud Gate Dance Theater Summer Intensive（台北）※オーディションで世界20名に選出", "P.A.R.T.S. Summer School Advanced 2（ブリュッセル）", "SHARE Dance Festival（ベルリン）", "Wayne McGregor Summer Intensive（ロンドン）※オーディションで世界20名に選出"],
+      en: ["Cloud Gate Dance Theater Summer Intensive, Taipei — one of 20 selected worldwide", "P.A.R.T.S. Summer School Advanced 2, Brussels", "SHARE Dance Festival, Berlin", "Wayne McGregor Summer Intensive, London — one of 20 selected worldwide"] } },
+  { h: { ja: "公演・作品", en: "Performances" }, items: {
+      ja: ["『モラトリアム』振付・演出・出演（約15分）", "Dance Works showcase『Impress -Time lapse-』（2026.02）", "Canvas Dance Festival（2026.05）", "Hotel Suite Dance Festival（2026.05）"],
+      en: ["Moratorium — choreography, direction, dance (15 min)", "Dance Works showcase 'Impress -Time lapse-' (Feb 2026)", "Canvas Dance Festival (May 2026)", "Hotel Suite Dance Festival (May 2026)"] } },
+  { h: { ja: "その他", en: "Other" }, items: {
+      ja: ["琉球空手 上地流 二段", "沖縄県出身・東京在住"],
+      en: ["Uechi-ryu Karate, 2nd dan", "Born in Okinawa, based in Tokyo"] } },
+  { h: { ja: "ツール", en: "Tools" }, items: {
+      ja: ["TouchDesigner / Ableton Live / Max for Live / mocopi / MediaPipe / Processing / Python / Unity・C++（学習中）"],
+      en: ["TouchDesigner / Ableton Live / Max for Live / mocopi / MediaPipe / Processing"] } }
+];
+
+/* ======================= ここから下は仕組み ======================= */
+
+let lang = (()=>{ try{return localStorage.getItem("lang")||"ja"}catch(e){return "ja"} })();
+const t = o => (o && typeof o === "object") ? (o[lang] ?? o.ja) : (o ?? "");
+const $ = s => document.querySelector(s);
+const isTBD = x => !x || /【要|\[TBD\]/.test(x);
+const yr = y => (y && y !== "20XX") ? y : "";
+
+function thumb(w){
+  return `<div class="thumb">${w.image ? `<img src="${w.image}" alt="${t(w.title)}" loading="lazy">` : ""}</div>`;
+}
+
+function renderNav(route){
+  const items = [["#/", "Works"], ["#/about", "CV"], ["#/contact", "Contact"]];
+  $("#nav").innerHTML = items.map(([h,l]) => {
+    const on = (route === "" && h === "#/") || (route.startsWith("works") && h === "#/") || ("#/"+route) === h;
+    return `<a href="${h}" class="${on ? "on" : ""}">${l}</a>`;
+  }).join("");
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  $("#intro").textContent = t(SITE.intro);
+  $("#intro").style.display = "none";
+  document.documentElement.lang = lang;
+}
+
+function renderList(){
+  return `<div class="list fade">` + WORKS.map(w => `
+    <a class="row" href="#/works/${w.slug}">
+      ${thumb(w)}
+      <span class="title">${t(w.title)}</span>
+      <span class="ctx">${t(w.context)}</span>
+      <span class="cat">${w.category}</span>
+      <span class="year">${yr(w.year)}</span>
+      <span class="meta-sp">${w.category}　${yr(w.year)}</span>
+    </a>`).join("") + `</div>`;
+}
+
+function renderWork(slug){
+  const i = WORKS.findIndex(w => w.slug === slug);
+  if (i < 0) return renderList();
+  const w = WORKS[i], prev = WORKS[i-1], next = WORKS[i+1];
+  const L = lang === "ja"
+    ? { what:"どんな作品か", tech:"使った技術", why:"問いたかったこと", role:"担当", back:"← 作品一覧" }
+    : { what:"What it is", tech:"Technology", why:"Why", role:"Role", back:"← Works" };
+  const media = w.youtube
+    ? `<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${w.youtube}" allowfullscreen title="${t(w.title)}"></iframe></div>`
+    : w.image ? `<div class="media"><img src="${w.image}" alt=""></div>`
+    : `<div class="media">VIDEO</div>`;
+  return `<div class="fade">
+    <a class="back" href="#/">${L.back}</a>
+    <div class="w-head">
+      <div><h1 class="w-title">${t(w.title)}</h1>${w.subtitle ? `<p class="w-sub">${t(w.subtitle)}</p>` : ""}</div>
+      <div class="w-meta">${t(w.context)}<br>${w.category}　${yr(w.year)}${w.duration ? "　" + w.duration : ""}</div>
+    </div>
+    ${media}
+    ${(w.gallery && w.gallery.length) ? `<div class="gallery">${w.gallery.map(g => `<img src="${g}" alt="" loading="lazy">`).join("")}</div>` : ""}
+    ${w.statement ? `<div class="statement">${t(w.statement).map(x => `<p>${x}</p>`).join("")}</div>` : ""}
+    <div class="w-body">
+      ${isTBD(t(w.what)) ? "" : `<div><h3>${L.what}</h3><p>${t(w.what)}</p></div>`}
+      ${isTBD(t(w.tech)) ? "" : `<div><h3>${L.tech}</h3><p>${t(w.tech)}</p></div>`}
+      ${isTBD(t(w.why)) ? "" : `<div><h3>${L.why}</h3><p>${t(w.why)}</p></div>`}
+    </div>
+    ${(t(w.role) || w.tags.length) ? `<div class="credit">${t(w.role) ? `${L.role}：${t(w.role)}` : ""}
+      ${w.tags.length ? `<div class="tags">${w.tags.map(x => `<span>${x}</span>`).join("")}</div>` : ""}
+    </div>` : ""}
+    <div class="pager">
+      <span>${prev ? `<a href="#/works/${prev.slug}">← ${t(prev.title)}</a>` : ""}</span>
+      <span>${next ? `<a href="#/works/${next.slug}">${t(next.title)} →</a>` : ""}</span>
+    </div>
+  </div>`;
+}
+
+function renderAbout(){
+  return `<div class="cv fade"><div></div><div class="profile-photos"><img class="profile-photo" src="img/profile.jpg" alt="Saya Goeku"><img class="profile-photo" src="img/profile-2.jpg" alt="Saya Goeku"></div><div></div><div class="bio"><p class="bio-name">${t(SITE.bio.name)}</p><p>${t(SITE.bio)}</p></div>` + CV.map(s => `
+    <h3>${t(s.h)}</h3>
+    <ul>${t(s.items).map(x => `<li>${x}</li>`).join("")}</ul>`).join("") + `</div>`;
+}
+
+function renderContact(){
+  return `<div class="contact fade">
+    <p>Mail　<a href="mailto:${SITE.email}">${SITE.email}</a></p>
+    ${/instagram\.com\/?$/.test(SITE.instagram) ? "" : `<p>Instagram　<a href="${SITE.instagram}" target="_blank" rel="noopener">@sayagoeku</a></p>`}
+  </div>`;
+}
+
+function route(){
+  const r = location.hash.replace(/^#\/?/, "");
+  renderNav(r);
+  let html;
+  if (r.startsWith("works/")) html = renderWork(r.split("/")[1]);
+  else if (r === "about") html = renderAbout();
+  else if (r === "contact") html = renderContact();
+  else html = renderList();
+  $("#app").innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.l;
+  try{ localStorage.setItem("lang", lang) }catch(e){}
+  route();
+}));
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
