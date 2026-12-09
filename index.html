@@ -204,10 +204,10 @@ const WORKS = [
            "Wearing six Sony mocopi sensors (head, wrists, hips, ankles), the movement of 27 bones is sent to a computer and turned into sound in real time. I wore the sensors myself and explored the relationship between movement and sound while dancing."]
     },
     what: { ja: "【要記入】", en: "[TBD]" },
-    tech: { ja: "mocopi（全身27ボーンの回転・位置データ）→ TouchDesigner（受信・解析・骨格のリアルタイム描画）→ UDP通信 → Max for Live（音の生成）", en: "mocopi (27-bone rotation/position data) → TouchDesigner (receiving, analysis, skeleton rendering) → UDP → Max for Live (sound)" },
+    tech: { ja: "6か所に付けたmocopiのセンサーが全身27か所の関節の動きを数値に変え、TouchDesignerで整理してMax for Liveで音に変換する。mocopiは大きな機材なしでワイヤレスに計測できるため、ダンサーが自由に動き回りながら、その場で音楽を生み出せる。", en: "Six mocopi sensors turn the movement of 27 joints into numbers, which TouchDesigner organises and Max for Live turns into sound. Because mocopi measures wirelessly without large equipment, the dancer can move freely and create music on the spot." },
     why: { ja: "【要記入】", en: "[TBD]" },
     role: { ja: "システム設計・プログラミング・ダンス（個人制作）", en: "System design, programming, dance (solo work)" },
-    tags: ["mocopi", "TouchDesigner", "Max for Live", "UDP"]
+    tags: ["mocopi", "TouchDesigner", "Max for Live"]
   },
   {
     slug: "aitoka",
@@ -237,6 +237,8 @@ const WORKS = [
   {
     slug: "ryukyu-research",
     title: { ja: "伝統的身体知から新たな身体表現へ", en: "From Traditional Body Knowledge to New Movement" },
+    techLabel: { ja: "使う予定の技術", en: "Planned technology" },
+    whyLabel: { ja: "構想", en: "Concept" },
     subtitle: { ja: "― 沖縄の伝統芸能とテクノロジーによる身体性の再解釈 ―", en: "— Reinterpreting the body through Okinawan traditional performing arts and technology —" },
     context: { ja: "脇田研究会（慶應SFC）", en: "Wakita Lab, Keio SFC" },
     category: "Research",
@@ -245,11 +247,11 @@ const WORKS = [
     image: "img/research.jpg", youtube: "",
     gallery: [],
     what: {
-      ja: "自身のルーツである沖縄の祭祀・伝統芸能（琉球舞踊・組踊、カチャーシーやエイサー、沖縄空手の型）の身体の動きを、姿勢推定やモーションキャプチャでデータにし、AIで動きの傾向や原理を読み解く研究。読み解いたものを自分の身体に戻し、新しいコンテンポラリーダンスをつくることを目指している。",
-      en: "Research that turns the movement of Okinawan rituals and traditional dance into data, reads its principles with AI, and returns them to my own body to create new contemporary dance."
+      ja: "自身のルーツである、沖縄県の古典芸能・琉球舞踊を対象にした研究。モーションキャプチャで取得した身体の動きのデータを元に、AIから重心の移動や関節の連動、リズムといった動きの傾向を読み解く。そして、読み解いた身体知を再び生身の自分の身体へと還元し、「人間の身体で新たに踊る」ことを目指す。伝統芸能を固定された記録として保存するのではなく、テクノロジーを介して、新たな身体表現を探る。",
+      en: "Research on Ryukyu dance, the traditional dance of Okinawa and part of my own roots. Based on movement data captured with motion capture, AI reads tendencies such as shifts of weight, joint coordination and rhythm. That body knowledge is then returned to my own living body, aiming to dance anew with a human body — not preserving tradition as a fixed record, but exploring new forms of bodily expression through technology."
     },
     tech: { ja: "姿勢推定、モーションキャプチャ、AIによる動作分析（計測・記録 → 分析・解釈 → 再構築）", en: "Pose estimation, motion capture, AI movement analysis (record → analyse → rebuild)" },
-    why: { ja: "「踊るとは何か」という問いに立ち返るため、生活や祈りと踊りが地続きにある沖縄に着目した。目指すのは伝統芸能の単なるデジタル保存ではなく、AIを通して伝統の身体知を読み解き、人間の身体で新たに踊ることである。", en: "Not digital preservation, but reading traditional body knowledge through AI and dancing it anew with a human body." },
+    why: { ja: "「沖縄の祭祀・伝統芸能」というフィールドに着目し、その身体知の解釈を試みる。本研究が最終的に目指すのは、単なる伝統芸能のデジタル保存ではない。AIを通して沖縄の身体表現・身体知を分析し、それを再び自らの身体へと還元することで、伝統×現代、人間×テクノロジーが交差するコンテンポラリーダンスを創造する。", en: "Focusing on the field of Okinawan rituals and traditional performing arts, this research attempts to interpret their body knowledge. Its final aim is not simply the digital preservation of tradition: by analysing Okinawan bodily expression through AI and returning it to my own body, I aim to create contemporary dance where tradition meets the present and humans meet technology." },
     role: { ja: "", en: "" },
     tags: []
   },
@@ -394,8 +396,8 @@ function renderWork(slug){
     ${w.statement ? `<div class="statement">${t(w.statement).map(x => `<p>${x}</p>`).join("")}</div>` : ""}
     <div class="w-body">
       ${isTBD(t(w.what)) ? "" : `<div><h3>${L.what}</h3><p>${t(w.what)}</p></div>`}
-      ${isTBD(t(w.tech)) ? "" : `<div><h3>${L.tech}</h3><p>${t(w.tech)}</p></div>`}
-      ${isTBD(t(w.why)) ? "" : `<div><h3>${L.why}</h3><p>${t(w.why)}</p></div>`}
+      ${isTBD(t(w.tech)) ? "" : `<div><h3>${w.techLabel ? t(w.techLabel) : L.tech}</h3><p>${t(w.tech)}</p></div>`}
+      ${isTBD(t(w.why)) ? "" : `<div><h3>${w.whyLabel ? t(w.whyLabel) : L.why}</h3><p>${t(w.why)}</p></div>`}
     </div>
     ${(t(w.role) || w.tags.length) ? `<div class="credit">${t(w.role) ? `${L.role}：${t(w.role)}` : ""}
       ${w.tags.length ? `<div class="tags">${w.tags.map(x => `<span>${x}</span>`).join("")}</div>` : ""}
